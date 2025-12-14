@@ -25,4 +25,4 @@ Verify:
 
 Notes and next steps:
 - This setup mounts `./server/logs` into promtail. Ensure the server writes the structured JSON logs at `/app/logs/security.json.log` (the app attempts to do so).
-- In production, secure Grafana (change the admin password), and configure retention policies for Loki/Prometheus storage.
+- In production, secure Grafana (change the admin password), and configure retention policies for Loki/Prometheus storage..

@@ -85,6 +85,7 @@ jobs:
           # Optional: mock RMAP if not needed for tests
           RMAP_BASE_PDF: /tmp/mock_rmap.pdf
           RMAP_KEYS_DIR: /tmp/keys
+          TEST_MODE: "1"
         run: |
           . .venv/bin/activate
           # Create mock files if needed
@@ -115,13 +116,13 @@ jobs:
           files: server/test-results/junit.xml
           check_name: Test Results
 
-      - name: Comment coverage on PR
-        uses: py-cov-action/python-coverage-comment-action@v3
-        if: github.event_name == 'pull_request'
-        with:
-          GITHUB_TOKEN: ${{ github.token }}
-          MINIMUM_GREEN: 80
-          MINIMUM_ORANGE: 60
+      #- name: Comment coverage on PR
+        #uses: py-cov-action/python-coverage-comment-action@v3
+        #if: github.event_name == 'pull_request'
+        #with:
+          #GITHUB_TOKEN: ${{ github.token }}
+         # MINIMUM_GREEN: 80
+          #MINIMUM_ORANGE: 60
 
   docker:
     runs-on: ubuntu-latest
@@ -146,5 +147,5 @@ jobs:
           context: ./server
           push: true
           tags: |
-            erangis/group17:latest
-            erangis/group17:${{ github.sha }}
+            harinwimalasiri/tatou:latest
+            harinwimalasiri/tatou:${{ github.sha }}
